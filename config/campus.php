@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 return [
+    'institution_name' => env('CAMPUS_INSTITUTION_NAME', 'Campus University'),
     'registration' => [
-        'open' => (bool) env('CAMPUS_REGISTRATION_OPEN', true),
+        'open' => filter_var(env('CAMPUS_REGISTRATION_OPEN', true), FILTER_VALIDATE_BOOL),
         'max_courses_per_student' => (int) env('CAMPUS_MAX_COURSES_PER_STUDENT', 6),
+        'max_credits_per_student' => (int) env('CAMPUS_MAX_CREDITS_PER_STUDENT', 21),
     ],
-    'api' => [
-        'per_page_default' => 15,
-        'per_page_max' => 100,
+    'pagination' => [
+        'default_per_page' => 15,
+        'max_per_page' => 100,
     ],
 ];
