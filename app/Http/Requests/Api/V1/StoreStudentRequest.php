@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -23,10 +23,13 @@ class StoreStudentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => 'required|exists:users,id',
+            'email' => 'required|email|unique:users,email',
             'department_id' => 'required|exists:departments,id',
             'student_number' => 'required|unique:students,student_number',
-            'admission_year' => 'required|integer|max:' . (date('Y') + 1),
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'date_of_birth' => 'required|date',
+            'status' => 'required|in:active,inactive',
         ];
     }
 }
