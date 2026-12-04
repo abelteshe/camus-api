@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\DepartmentController;
+use App\Http\Controllers\Api\V1\LecturerController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Api\V1\StudentController;
 use Illuminate\Http\Request;
@@ -19,6 +20,9 @@ Route::prefix('v1')->name('v1.')->middleware('throttle:60,1')->group(function ()
 
     // Departments
     Route::apiResource('departments', DepartmentController::class)->whereNumber('department');
+
+    // Lecturers
+    Route::apiResource('lecturers', LecturerController::class)->whereNumber('lecturer');
 
 
     // Students
