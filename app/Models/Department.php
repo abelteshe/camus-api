@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Department extends Model
 {
@@ -18,11 +19,6 @@ class Department extends Model
         'description',
         'is_active'
     ];
-
-    public function students()
-    {
-        return $this->hasMany(Student::class);
-    }
 
     /**
      * @return array<string, string>
@@ -40,6 +36,21 @@ class Department extends Model
             get: fn(string $value): string => strtoupper($value),
             set: fn(string $value): string => strtoupper(trim($value)),
         );
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
+    public function lecturers(): HasMany
+    {
+        return $this->hasMany(Lecturer::class);
+    }
+
+    public function courses(): HasMany
+    {
+        return $this->hasMany(Course::class);
     }
 
     // public function scopeActive(Builder $query): void
